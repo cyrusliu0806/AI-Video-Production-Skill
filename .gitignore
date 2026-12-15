@@ -1,0 +1,47 @@
+# Dependencies & build caches
+node_modules/
+.cache/
+out/
+dist/
+cache/
+tmp/
+temp/
+
+# Large media & master audio/video assets (store in Google Drive / object storage, NOT Git)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.psd
+*.aep
+*.prproj
+
+# Credentials, browser profiles, cookies, tokens & private configs (STRICTLY FORBIDDEN)
+.env
+.env.*
+*cookie*
+*cookies*
+*token*
+*oauth*
+*secret*
+*credential*
+*chrome-profile*
+.flow-mcp/
+.vids-mcp/
+mcp_config.json
+!mcp_config.template.json
+*.bak
+*.bak.*
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

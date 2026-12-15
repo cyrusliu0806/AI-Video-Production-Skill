@@ -1,0 +1,118 @@
+{
+  "$schema": "ai-video-production/project-config/v1.0.0",
+  "project": {
+    "id": "example-project-001",
+    "title": "Untitled Production",
+    "mode": "Cinematic Film",
+    "supportedModes": [
+      "Cinematic Film",
+      "Game Trailer",
+      "Gameplay Showcase",
+      "Product Promotion",
+      "Scientific Research Video",
+      "Educational Video",
+      "Social Media Content",
+      "Original AIGC Film"
+    ],
+    "targetDurationSec": 180,
+    "durationPreset": "180s",
+    "language": "en",
+    "subtitleLanguage": "en",
+    "aspectRatio": "16:9",
+    "resolution": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    }
+  },
+  "competition": {
+    "enabled": false,
+    "competitionName": "",
+    "specifiedAiPlatforms": [],
+    "strictPlatformIsolation": true,
+    "forbidCrossPlatformMislabeling": true,
+    "contentSourceRatio": {
+      "realGameplayMinPct": 0,
+      "aiGeneratedMaxPct": 100,
+      "originalHumanCreatedMinPct": 0
+    },
+    "constraints": {
+      "maxDurationSec": 180,
+      "maxFileSizeMB": 500,
+      "requiredResolution": "1920x1080",
+      "requiredAspectRatio": "16:9",
+      "assetLicenseAuditRequired": true
+    }
+  },
+  "reuseAndBudget": {
+    "schedulingStrategy": "vids-first",
+    "pricingConfigPath": "./resources/quota-pricing.config.json",
+    "preferExistingLocalAssets": true,
+    "existingAssetDirs": [
+      "./assets/raw",
+      "./assets/gameplay",
+      "./assets/generated"
+    ],
+    "budgetEstimate": {
+      "estimatedVidsVideoSec": 0,
+      "estimatedFlowCredits": 0,
+      "estimatedLyriaTracks": 2,
+      "retryBufferPct": 20
+    },
+    "maxCreditsPerRun": 0,
+    "requireUserApprovalBeforeSpend": true,
+    "forbidUnauthorizedCreditPurchase": true,
+    "forbidUnapprovedPaidApis": true
+  },
+  "audio": {
+    "voiceover": {
+      "language": "en",
+      "engine": "google-vids-gemini-tts | flow-kokoro | external-recorded",
+      "voice": "Knox",
+      "baseVolume": 1.0,
+      "independentTrack": true
+    },
+    "music": {
+      "engine": "google-vids-lyria-3.5 | licensed-local-stem",
+      "independentTrack": true,
+      "musicVolume": 1.0,
+      "neverHardAttenuateGlobally": true,
+      "autoDucking": {
+        "enabled": true,
+        "referenceDuckedLevel": 0.65,
+        "referenceAttenuationDb": -3.7,
+        "ratio": 1.8,
+        "threshold": 0.035,
+        "attackMs": 140,
+        "releaseMs": 600
+      }
+    },
+    "ambienceAndSfx": {
+      "independentTrack": true,
+      "baseVolume": 0.14
+    }
+  },
+  "audioQc": {
+    "measureEbuR128": true,
+    "targetIntegratedLufsRange": [-16.0, -14.0],
+    "maxTruePeakDbtp": -1.0,
+    "verifyDynamicDuckingCurve": true
+  },
+  "editing": {
+    "introCardSec": 5.0,
+    "outroCardSec": 8.0,
+    "defaultTransition": "fade",
+    "defaultTransitionSec": 0.46,
+    "subtitles": {
+      "enabled": true,
+      "format": "srt",
+      "delivery": "burn-in-and-soft-mux"
+    }
+  },
+  "resilience": {
+    "checkpointFile": "./state/checkpoint.json",
+    "provenanceManifest": "./state/provenance-manifest.json",
+    "enableSegmentHashCache": true,
+    "singleShotRegeneration": true
+  }
+}

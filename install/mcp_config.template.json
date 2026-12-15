@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "vids": {
+      "command": "node",
+      "args": [
+        "<TOOLS_DIR>/vids-mcp/dist/index.js"
+      ]
+    },
+    "flow": {
+      "command": "node",
+      "args": [
+        "<TOOLS_DIR>/flow-mcp/dist/index.js"
+      ]
+    }
+  }
+}

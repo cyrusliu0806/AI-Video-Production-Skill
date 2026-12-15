@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Run zero-credit automated test suite & privacy hygiene scan
+        run: npm test
+
+      - name: Validate repository hygiene & templates
+        run: |
+          node scripts/validate-assets.mjs --scan-repo .
+          node scripts/validate-assets.mjs --config resources/project-config.template.json
+          node scripts/budget-estimator.mjs examples/morning-debt-180s/shot-plan.example.json

@@ -1,0 +1,41 @@
+{
+  "$schema": "ai-video-production/provenance-manifest/v1.0.0",
+  "projectId": "example-project-001",
+  "competitionName": "",
+  "specifiedAiPlatforms": [],
+  "policy": {
+    "neverMislabelGeneratorPlatform": true,
+    "separateCompetitionAssetsPerContest": true
+  },
+  "summary": {
+    "totalDurationSec": 0,
+    "realGameplaySec": 0,
+    "aiGeneratedSec": 0,
+    "originalGraphicsSec": 0,
+    "realGameplayPct": 0,
+    "aiGeneratedPct": 0,
+    "allAssetsCompliant": true
+  },
+  "assets": [
+    {
+      "assetId": "shot-01",
+      "act": "Act 1 - Hook",
+      "filePath": "assets/raw/shot-01.mp4",
+      "sha256": "",
+      "durationSec": 8.0,
+      "sourceType": "real_gameplay | ai_video | ai_image | motion_graphics | voiceover | music | sfx",
+      "actualGeneratorPlatform": "local-obs-capture | google-vids-omni | google-flow-omni-1.2 | google-vids-lyria-3.5 | google-vids-gemini-tts | nano-banana | remotion | other",
+      "promptOrCaptureNotes": "",
+      "reusedFromAssetId": null,
+      "license": "original-owner | google-ai-pro-terms | cc-by-4.0 | commercial-licensed",
+      "competitionEligible": true,
+      "status": "planned | reused | generated | approved | rejected",
+      "retryCount": 0
+    }
+  ],
+  "checkpoint": {
+    "lastCompletedStage": "intake",
+    "failedShots": [],
+    "updatedAt": ""
+  }
+}

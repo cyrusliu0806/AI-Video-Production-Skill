@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedDate": "2026-12-15",
+  "note": "Platform quotas and credit pricing change frequently. Always re-verify against official documentation and update this file rather than hardcoding rates in code.",
+  "sources": {
+    "googleVidsQuota": "https://support.google.com/docs/answer/15609411",
+    "googleFlowCredits": "https://labs.google/fx/tools/flow"
+  },
+  "googleVidsPro": {
+    "aiVideoMonthlySeconds": 500,
+    "aiVideoModel": "Omni",
+    "aiVideoModes": ["Create", "Edit", "Animate", "Extend"],
+    "aiVideoDurationRangeSec": [3, 15],
+    "aiVideoResolutions": ["720p", "1080p"],
+    "aiVideoMaxReferenceImages": 3,
+    "aiImageMonthlyCount": 30,
+    "aiVoiceoverUnlimited": true,
+    "lyriaShortTrackMonthlyCount": 50,
+    "lyriaFullSongMonthlyCount": 20,
+    "uiShowsRemainingSeconds": false
+  },
+  "googleFlowPro": {
+    "monthlyCredits": 1000,
+    "dailyBonusCredits": 50,
+    "creditsRollover": false,
+    "models": {
+      "Omni 1.2 Flash (720p)": {
+        "creditsPerSecUpTo10s": 3,
+        "creditsPerSecAbove10s": 6,
+        "upscale1080pExtraCredits": 0,
+        "durationRangeSec": [3, 15]
+      },
+      "Omni 1.2 Flash (360p)": {
+        "creditsPerSecUpTo10s": 1,
+        "creditsPerSecAbove10s": 2,
+        "upscale1080pExtraCredits": 0,
+        "durationRangeSec": [3, 15]
+      },
+      "Veo 3.1 - Lite": {
+        "fixedCredits": 10,
+        "fixedDurationSec": 8
+      },
+      "Nano Banana 3 (Image)": {
+        "fixedCredits": 0
+      }
+    }
+  },
+  "defaults": {
+    "retryBufferPct": 20
+  }
+}
