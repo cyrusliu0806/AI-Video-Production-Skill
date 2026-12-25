@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2026-12-25
+### Added / Updated
+- Empirical Google Vids `Omni 1080p` quota config: live remaining seconds label (`uiShowsRemainingSeconds: true`) and default `x3` variant multiplier (`aiVideoDefaultVariants1080p: 3`) observed on both text-to-video `Create` and reference-image `Animate` jobs (override to `variants: 1` when explicitly changed in UI).
+- `scripts/budget-estimator.mjs` now outputs `vidsSecSingleTake`, variant-adjusted `vidsSecBase`, `vidsHighVariantShots`, and warns when `>=3x` variant multiplier applies.
+- Added mandatory **Google Vids Audio Insertion Anchor Check** (expand scenes first, click Scene 1, confirm `00:00.0` playhead before inserting, run `silencedetect` + `0` subtitle-stream check + full-track ear audit).
+- Added **Subtitle Sync Regression Specification** (isolated per-act TTS exports, waveform-anchored cues, zero-overlap/gap assertions, and mandatory human full-length watch-through before release sign-off).
+
 ## [1.0.0] - 2026-12-15
 ### Added
 - Standalone portable repository structure for `AI-Video-Production-Skill`.

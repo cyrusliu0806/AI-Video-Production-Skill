@@ -39,7 +39,9 @@ export function estimateBudget(plan, pricing = loadPricing()) {
   let reusedShots = 0;
   let reusedSec = 0;
   let vidsShots = 0;
+  let vidsSecSingleTake = 0;
   let vidsSecBase = 0;
+  let vidsHighVariantShots = 0;
   let flowShots = 0;
   let flowSecBase = 0;
   let flowCreditsBase = 0;
@@ -54,8 +56,17 @@ export function estimateBudget(plan, pricing = loadPricing()) {
     } else if (src === "programmatic") {
       programmaticShots++;
     } else if (src === "vids") {
+      const res = shot.resolution ?? plan.vidsResolution ?? "1080p";
+      const defaultVariants =
+        plan.vidsDefaultVariants ??
+        (res === "1080p"
+          ? pricing.googleVidsPro?.aiVideoDefaultVariants1080p ?? 3
+          : pricing.googleVidsPro?.aiVideoDefaultVariants720p ?? 1);
+      const variants = Math.max(1, Number(shot.variants ?? defaultVariants));
       vidsShots++;
-      vidsSecBase += dur;
+      vidsSecSingleTake += dur;
+      vidsSecBase += dur * variants;
+      if (variants >= 3) vidsHighVariantShots++;
     } else if (src === "flow") {
       flowShots++;
       flowSecBase += dur;
@@ -72,6 +83,9 @@ export function estimateBudget(plan, pricing = loadPricing()) {
   const lyriaFullTracks = Number(plan.lyriaFullTracks ?? 2);
 
   const warnings = [];
+  if (vidsHighVariantShots > 0) {
+    warnings.push(`${vidsHighVariantShots} Vids shot(s) budgeted at >=3x quota multiplier (observed default for Omni 1080p Create & Animate variants). Verify variant selector in UI or set variants: 1 if intentionally overridden.`);
+  }
   const vidsLimit = pricing.googleVidsPro?.aiVideoMonthlySeconds ?? 500;
   if (vidsSecWithBuffer > vidsLimit) {
     warnings.push(`Estimated Vids seconds with ${retryPct}% retry buffer (${vidsSecWithBuffer}s) exceeds monthly Pro allowance (${vidsLimit}s).`);
@@ -91,8 +105,10 @@ export function estimateBudget(plan, pricing = loadPricing()) {
       reuseRatioPct,
       programmaticShots,
       vidsShots,
+      vidsSecSingleTake: Number(vidsSecSingleTake.toFixed(1)),
       vidsSecBase: Number(vidsSecBase.toFixed(1)),
       vidsSecWithBuffer,
+      vidsHighVariantShots,
       flowShots,
       flowSecBase: Number(flowSecBase.toFixed(1)),
       flowCreditsBase,

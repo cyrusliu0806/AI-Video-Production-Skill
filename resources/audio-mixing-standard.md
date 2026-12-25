@@ -29,3 +29,15 @@ Verify automatically via `scripts/assemble-and-qc.mjs`:
 - Silence / accidental muted-track detection (`mean_volume > -80 dB`)
 - Dynamic ducking envelope verification (music delta in speech window vs silence window)
 - Zero clipping (`True Peak <= -1.0 dBTP`)
+
+## 5. Google Vids Audio Insertion Anchor Check (Mandatory)
+When exporting pure `Lyria 3.5` music or isolated `Knox` / Gemini TTS voiceover tracks from Google Vids:
+1. **Expand blank scenes FIRST** to cover the full clip duration (e.g., `>= 180s` for full songs, `>= 35–45s` for act voiceovers). Adding scenes (`Ctrl+M` / `New scene`) *after* inserting audio can shift the audio-anchored scene to the tail of the timeline (observed: `175.1s` leading silence before a `5s` music tail!).
+2. **Scroll to Scene 1, click Scene 1, and verify the playhead reads `00:00.0 / XX:XX.X`** (or `<= 00:01.5`) before clicking `Insert` / `插入旁白`.
+3. **Post-export automated verification**: run `ffmpeg -af silencedetect=n=-45dB:d=1.0` on every exported WAV and abort if leading silence exceeds `1.5s`. Also confirm `ffprobe` reports **`0` subtitle streams** on every pure music export, and perform a full-track ear audit (`0:00–end`) for vocal bleed or harmonic key clashes between movements.
+
+## 6. Subtitle Sync Regression Specification
+1. **Isolated Per-Act TTS Exports**: Generate **one separate isolated clip per act** (never slice a single concatenated voiceover export) to eliminate cross-act mid-word clipping.
+2. **Waveform-Anchored Cues**: Derive SRT start/end timestamps from each standalone act WAV's real `silencedetect` phrase valleys (cross-checked against embedded Vids `mov_text` timestamps when present).
+3. **Zero-Drift & Gap Assertions**: Programmatically assert monotonic cue ordering, zero overlaps, and clean breathing-room gaps between acts (`>= 0.5s`) before burning/muxing subtitles.
+4. **Mandatory Human Full-Length Watch-Through**: Automated `silencedetect` alignment cannot alone verify subjective cadence or visual-cut sync across all lines. Mark subtitle sync as `technically aligned — pending full human watch-through` until the encoded final MP4 is watched end-to-end by a human reviewer.

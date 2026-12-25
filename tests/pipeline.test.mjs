@@ -71,8 +71,13 @@ test("2. Budget estimator computes Vids First + Flow Hero + retry buffer accurat
     ],
   };
   const vf = estimateBudget(vidsFirstPlan, pricing);
-  assert.equal(vf.totals.vidsSecBase, 16);
-  assert.equal(vf.totals.vidsSecWithBuffer, 20);
+  assert.equal(vf.totals.vidsSecSingleTake, 16);
+  assert.equal(vf.totals.vidsSecBase, 48);
+  assert.equal(vf.totals.vidsSecWithBuffer, 58);
+  assert.equal(vf.totals.vidsHighVariantShots, 2);
+  const vf1x = estimateBudget({ ...vidsFirstPlan, vidsDefaultVariants: 1 }, pricing);
+  assert.equal(vf1x.totals.vidsSecBase, 16);
+  assert.equal(vf1x.totals.vidsSecWithBuffer, 20);
   assert.equal(vf.totals.flowCreditsBase, 24);
   assert.equal(vf.totals.flowCreditsWithBuffer, 29);
 });

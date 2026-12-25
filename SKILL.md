@@ -11,7 +11,7 @@ description: >-
   sidechain ducking, and broadcast-grade EBU R128 audio QC.
 ---
 
-# AI Video Production Skill (`v1.0.0`)
+# AI Video Production Skill (`v1.1.0`)
 
 A portable, reproducible, multi-platform AI video production workflow for
 Antigravity and Skill-compatible coding agents.
@@ -31,6 +31,7 @@ Pricing and quota rules are stored in [quota-pricing.config.json](./resources/qu
 
 1. **Tier 1 — Google Vids First (Independent Pro Subscription Quota)**:
    - Prefer **Google Vids** for standard narrative/environment shots (`Omni` model, `3–15s`, `720p`/`1080p`, up to 3 reference images, Create/Edit/Animate/Extend), all AI voiceovers (unlimited Gemini TTS, e.g., `Knox`), and all original music (`Lyria 3.5`).
+   - **Empirical `1080p` Variant Multiplier Warning**: Live measurement (2026-12-25) confirmed Google Vids `Omni 1080p` defaults to `×3` variants per prompt for **both** text-to-video (`Create`) and reference-image (`Animate`), burning **~3× requested seconds** (e.g., `6s -> 18s`, `7s -> 21s`, `8s -> 24s`; occasional `2×`/`4×` anomalies on partial/retried renders). Always check the live remaining quota label (`您的配额还剩 N 秒`) inside the `Omni` popover and account for `variants` in `budget-estimator.mjs`.
 2. **Tier 2 — Google Flow (Hero & High-Complexity Shots)**:
    - Reserve **Google Flow** credits for complex camera choreography, strict multi-shot character consistency, spatial-folding VFX, and continuous `flow_extend` shots.
 3. **Mandatory Pre-Production Budget Estimate**:
@@ -50,6 +51,7 @@ Full specification in [audio-mixing-standard.md](./resources/audio-mixing-standa
 - **Dynamic Sidechain Ducking**: Full **100%** music during silent/breathing-room passages; smooth dynamic attenuation during speech targeting **~65% reference gain (`-3.7 dB`)**, adapted to speech clarity without pumping or over-attenuation.
 - **Broadcast Loudness Targets**: Integrated Loudness **`-16` to `-14 LUFS`**; Final encoded **True Peak `<= -1.0 dBTP`**.
 - **Independent Stems**: Always preserve separate **voiceover**, **music**, **ambience**, and **SFX** tracks.
+- **Vids Audio Insertion & Subtitle Sync Regression**: Expand scenes **first**, jump to Scene 1 (`00:00.0`), then insert audio; verify zero leading silence (`silencedetect`), `0` subtitle streams on pure music, full-track ear audit, **isolated per-act VO clips** (never slice merged exports), real waveform-aligned SRTs, and **mandatory human full-length watch-through** before final release sign-off.
 
 ---
 

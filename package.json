@@ -1,6 +1,6 @@
 {
   "name": "ai-video-production-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Portable, version-controlled autonomous AI video production workflow Skill for Antigravity and Skill-compatible coding agents (Google Vids First + Google Flow + FFmpeg/FFprobe + EBU R128 QC).",
   "type": "module",
   "license": "MIT",

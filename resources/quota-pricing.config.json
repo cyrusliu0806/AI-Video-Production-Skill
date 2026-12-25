@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "verifiedDate": "2026-12-15",
+  "schemaVersion": "1.1.0",
+  "verifiedDate": "2026-12-25",
   "note": "Platform quotas and credit pricing change frequently. Always re-verify against official documentation and update this file rather than hardcoding rates in code.",
   "sources": {
     "googleVidsQuota": "https://support.google.com/docs/answer/15609411",
@@ -13,11 +13,15 @@
     "aiVideoDurationRangeSec": [3, 15],
     "aiVideoResolutions": ["720p", "1080p"],
     "aiVideoMaxReferenceImages": 3,
+    "aiVideoDefaultVariants1080p": 3,
+    "aiVideoDefaultVariants720p": 1,
+    "empiricalQuotaNote": "Live measured 2026-12-25 in Google Vids Omni 1080p (zh-CN UI): BOTH text-to-video Create (e.g. 6s->18s, 8s->24s, 7s->21s) AND reference-image Animate (7s->21s) defaulted to x3 generated variants per prompt (typically 3x requested duration; occasional 2x/4x deltas observed on partial/retried renders). Budget estimator multiplies Vids 1080p shots by variants (default 3) unless explicitly overridden to 1 in UI and shot plan.",
     "aiImageMonthlyCount": 30,
     "aiVoiceoverUnlimited": true,
     "lyriaShortTrackMonthlyCount": 50,
     "lyriaFullSongMonthlyCount": 20,
-    "uiShowsRemainingSeconds": false
+    "uiShowsRemainingSeconds": true,
+    "uiQuotaLabelPattern": "您的配额还剩 N 秒 (inside Omni settings popover)"
   },
   "googleFlowPro": {
     "monthlyCredits": 1000,
